@@ -1,0 +1,178 @@
+{
+    "schemaVersion":  1,
+    "name":  "GakuLoader-API",
+    "version":  "0.1.0",
+    "channel":  "developer-preview",
+    "developerPreview":  true,
+    "license":  "MIT",
+    "headers":  [
+                    {
+                        "file":  "GakuApiVersion.h",
+                        "path":  "include/GakuApiVersion.h",
+                        "tier":  "metadata",
+                        "language":  "c11",
+                        "services":  [
+
+                                     ],
+                        "abiVersion":  null,
+                        "size":  1608,
+                        "sha256":  "E2DD59470E5BFF1FDD6297F38E45479EA3DCA971036DF2DCFB044DEDD2DD5E8A"
+                    },
+                    {
+                        "file":  "GakuPlugin.h",
+                        "path":  "include/GakuPlugin.h",
+                        "tier":  "stable",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.log",
+                                         "gakuloader.runtime",
+                                         "gakuloader.main-thread",
+                                         "gakuloader.hooks",
+                                         "gakuloader.desktop-ui",
+                                         "gakuloader.appearance",
+                                         "gakuloader.desktop-window",
+                                         "gakuloader.file-dialog",
+                                         "gakuloader.hotkeys",
+                                         "gakuloader.actor-entry",
+                                         "gakuloader.render-frame",
+                                         "gakuloader.render-frame-status"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  15835,
+                        "sha256":  "C54995EDC17D0629B092B99CC3A0F5EC9654EAF3A1D7A39CAA3FA5892B01D2C3"
+                    },
+                    {
+                        "file":  "GakuPluginMetadata.h",
+                        "path":  "include/GakuPluginMetadata.h",
+                        "tier":  "stable",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.plugins"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  5697,
+                        "sha256":  "1A23B843C8512D435F503927BC15950AE06C70C41D64FA4019072C3A8A70B292"
+                    },
+                    {
+                        "file":  "GakuPaths.h",
+                        "path":  "include/GakuPaths.h",
+                        "tier":  "stable",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.paths"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  2478,
+                        "sha256":  "A42A919C264E1BC61C9F980DC186421FCC429F215525D8D41EAB9DB34CEBD839"
+                    },
+                    {
+                        "file":  "GakuLanguage.h",
+                        "path":  "include/GakuLanguage.h",
+                        "tier":  "stable",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.language"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  1030,
+                        "sha256":  "81E0DBE0F72ED50B6424C97ED4B45B920392BD167D0CC8487BF8276A4A24C2D6"
+                    },
+                    {
+                        "file":  "GakuLifecycle.h",
+                        "path":  "include/GakuLifecycle.h",
+                        "tier":  "stable",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.lifecycle"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  773,
+                        "sha256":  "38646AACE2B0D9F69D759338D15CAD8F61D73ACFC735F5D4B0E1C4E92F11E862"
+                    },
+                    {
+                        "file":  "GakuFileDrop.h",
+                        "path":  "include/GakuFileDrop.h",
+                        "tier":  "stable",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.file-drop",
+                                         "gakuloader.file-drag"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  4265,
+                        "sha256":  "7C416C0D1E2891685DDBB69F487377C57B3177A6436238697A144AC82720367D"
+                    },
+                    {
+                        "file":  "GakuProcessLifetimeHooks.h",
+                        "path":  "include/GakuProcessLifetimeHooks.h",
+                        "tier":  "stable",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.process-lifetime-hooks"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  1211,
+                        "sha256":  "5172C627F3A0CD484EE3874A7D84DDDBAA51BECAEBF3740EF581C59719473317"
+                    },
+                    {
+                        "file":  "GakuCamera.h",
+                        "path":  "include/GakuCamera.h",
+                        "tier":  "preview",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.camera"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  4024,
+                        "sha256":  "F82298DFCD49FC618D85E5EB2073A557498A5A9E303964C4E87645DA8009ACE3"
+                    },
+                    {
+                        "file":  "GakuCameraAuthority.h",
+                        "path":  "include/GakuCameraAuthority.h",
+                        "tier":  "preview",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.camera-authority"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  5951,
+                        "sha256":  "6C3FC661B245D7C95315CE476749658DCC411594298EDC3BFF856A859CB623A1"
+                    },
+                    {
+                        "file":  "GakuSharedHooks.h",
+                        "path":  "include/GakuSharedHooks.h",
+                        "tier":  "experimental",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.shared-hooks"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  2284,
+                        "sha256":  "DD4299E904D498708D79C83FDADA4FBFE5652BCC41FC4C89D18F61B104582D8B"
+                    },
+                    {
+                        "file":  "GakuWebPanel.h",
+                        "path":  "include/GakuWebPanel.h",
+                        "tier":  "experimental",
+                        "language":  "c11",
+                        "services":  [
+                                         "\u003cpluginId\u003e.web-panel/v1"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  1380,
+                        "sha256":  "7FEA791AB3DCEB57FBD8B1F9C80B67ECE431B4AC0FC532FBD518F7BD4EC6AD8D"
+                    },
+                    {
+                        "file":  "GakuPaths.hpp",
+                        "path":  "include/GakuPaths.hpp",
+                        "tier":  "cpp-helper",
+                        "language":  "cpp17",
+                        "services":  [
+                                         "gakuloader.paths"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  5781,
+                        "sha256":  "F5BB91C725DC2EBC68397B38DC685C0F02104C3271B7D98D1626ED69CF461A02"
+                    }
+                ]
+}

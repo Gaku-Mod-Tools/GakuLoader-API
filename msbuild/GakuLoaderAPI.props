@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <GakuLoaderApiRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</GakuLoaderApiRoot>
+    <GakuLoaderApiIncludeDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\include'))</GakuLoaderApiIncludeDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(GakuLoaderApiIncludeDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>

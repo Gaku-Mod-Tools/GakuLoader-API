@@ -1,0 +1,12 @@
+build/
+dist/
+out/
+.vs/
+*.obj
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.user

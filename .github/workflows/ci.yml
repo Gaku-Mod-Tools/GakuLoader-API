@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run ABI layout, C++20, example, and CMake tests
+        shell: pwsh
+        run: |
+          .\tests\run_tests.ps1
+
+      - name: Package Developer Preview ZIP
+        shell: pwsh
+        run: |
+          .\tools\package-release.ps1
+          Get-ChildItem .\dist
+
+      - name: Upload preview package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GakuLoader-API-preview-package
+          path: dist/*
