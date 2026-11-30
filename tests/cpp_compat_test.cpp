@@ -10,6 +10,7 @@
 #include "GakuCamera.h"
 #include "GakuCameraAuthority.h"
 #include "GakuSharedHooks.h"
+#include "GakuRenderCoordination.h"
 #include "GakuWebPanel.h"
 
 #include <string_view>
@@ -25,6 +26,9 @@ static_assert(GAKU_CAMERA_AUTHORITY_VERSION == 1u);
 static_assert(sizeof(GakuCameraStateV1) == 64);
 static_assert(sizeof(GakuCameraDesiredStateV1) == 72);
 static_assert(sizeof(GakuCameraAuthoritySnapshotV1) == 184);
+static_assert(GAKU_RENDER_COORDINATION_VERSION == 1u);
+static_assert(sizeof(GakuRenderCoordinationCallbacksV1) == 64);
+static_assert(sizeof(GakuRenderCoordinationServiceV1) == 72);
 
 int main() {
     GakuPathsV1 paths{};

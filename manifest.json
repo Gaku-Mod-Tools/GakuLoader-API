@@ -151,6 +151,18 @@
                         "sha256":  "DD4299E904D498708D79C83FDADA4FBFE5652BCC41FC4C89D18F61B104582D8B"
                     },
                     {
+                        "file":  "GakuRenderCoordination.h",
+                        "path":  "include/GakuRenderCoordination.h",
+                        "tier":  "experimental",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.render-coordination"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  4132,
+                        "sha256":  "027DC419D67CCA103CCBD30495AAC1BC05A9654F188A88ADFE40E7D6CE4F1A4F"
+                    },
+                    {
                         "file":  "GakuWebPanel.h",
                         "path":  "include/GakuWebPanel.h",
                         "tier":  "experimental",

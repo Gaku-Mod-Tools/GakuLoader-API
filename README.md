@@ -13,7 +13,7 @@
 | **Metadata** | [GakuApiVersion.h](./include/GakuApiVersion.h) | SDK 包版本宏（`0.1.0`、`GAKU_LOADER_API_PREVIEW = 1`），不替代运行时 `abiVersion` 协商 |
 | **Stable (`v1`)** | [GakuPlugin.h](./include/GakuPlugin.h), [GakuPluginMetadata.h](./include/GakuPluginMetadata.h), [GakuPaths.h](./include/GakuPaths.h), [GakuLanguage.h](./include/GakuLanguage.h), [GakuLifecycle.h](./include/GakuLifecycle.h), [GakuFileDrop.h](./include/GakuFileDrop.h), [GakuProcessLifetimeHooks.h](./include/GakuProcessLifetimeHooks.h) | 核心插件 ABI 与已稳定宿主扩展，保持向后二进制兼容 |
 | **Developer Preview (`0.1.0`)** | [GakuCamera.h](./include/GakuCamera.h), [GakuCameraAuthority.h](./include/GakuCameraAuthority.h) | 低层相机读写 (`gakuloader.camera`) 与 Lease / Handoff 仲裁 (`gakuloader.camera-authority`) |
-| **Experimental (`0.1.0`)** | [GakuSharedHooks.h](./include/GakuSharedHooks.h), [GakuWebPanel.h](./include/GakuWebPanel.h) | DXGI SwapChain 协作链 / 日志与输入探测，及 WebView2 插件面板接口 |
+| **Experimental (`0.1.0`)** | [GakuSharedHooks.h](./include/GakuSharedHooks.h), [GakuRenderCoordination.h](./include/GakuRenderCoordination.h), [GakuWebPanel.h](./include/GakuWebPanel.h) | DXGI SwapChain 协作链 / 日志与输入探测，渲染角色与相机事件协同，及 WebView2 插件面板接口 |
 | **Optional C++ Helper** | [GakuPaths.hpp](./include/GakuPaths.hpp) | 仅作用于插件内部的 C++ 路径辅助封装（不跨 ABI 传递 STL） |
 
 完整清单元数据与每个头文件的 SHA256 校验值见 [manifest.json](./manifest.json)。

@@ -9,6 +9,7 @@
 #include "GakuCamera.h"
 #include "GakuCameraAuthority.h"
 #include "GakuSharedHooks.h"
+#include "GakuRenderCoordination.h"
 #include "GakuWebPanel.h"
 #include <stddef.h>
 #include <string.h>
@@ -212,6 +213,32 @@ _Static_assert(offsetof(GakuSharedHooksV1, registerLogObserver) == 32, "shared h
 _Static_assert(offsetof(GakuSharedHooksV1, unregisterLogObserver) == 40, "shared hooks unregisterLogObserver");
 _Static_assert(offsetof(GakuSharedHooksV1, registerInputCaptureProbe) == 48, "shared hooks registerInputCaptureProbe");
 _Static_assert(offsetof(GakuSharedHooksV1, unregisterInputCaptureProbe) == 56, "shared hooks unregisterInputCaptureProbe");
+
+_Static_assert(GAKU_RENDER_COORDINATION_VERSION == 1u, "render coordination abi version");
+_Static_assert(GAKU_CAMERA_ROLE_UNKNOWN == 0u && GAKU_CAMERA_ROLE_NORMAL_MAIN == 1u &&
+    GAKU_CAMERA_ROLE_XR_EYE_LEFT == 2u && GAKU_CAMERA_ROLE_XR_EYE_RIGHT == 3u &&
+    GAKU_CAMERA_ROLE_OFFSCREEN_CAPTURE == 4u && GAKU_CAMERA_ROLE_UI_OVERLAY == 5u, "stable camera roles");
+_Static_assert(sizeof(GakuRenderCoordinationCallbacksV1) == 64, "render coord callbacks v1 layout");
+_Static_assert(sizeof(GakuRenderCoordinationCallbacksV1) % 8 == 0, "render coord callbacks 8B aligned");
+_Static_assert(offsetof(GakuRenderCoordinationCallbacksV1, abiVersion) == 0, "render coord cb abiVersion");
+_Static_assert(offsetof(GakuRenderCoordinationCallbacksV1, structSize) == 4, "render coord cb structSize");
+_Static_assert(offsetof(GakuRenderCoordinationCallbacksV1, observerId) == 8, "render coord cb observerId");
+_Static_assert(offsetof(GakuRenderCoordinationCallbacksV1, userData) == 16, "render coord cb userData");
+_Static_assert(offsetof(GakuRenderCoordinationCallbacksV1, onBeginCameraPre) == 24, "render coord cb onBeginCameraPre");
+_Static_assert(offsetof(GakuRenderCoordinationCallbacksV1, onBeginCameraPost) == 32, "render coord cb onBeginCameraPost");
+_Static_assert(offsetof(GakuRenderCoordinationCallbacksV1, onEndCameraPost) == 40, "render coord cb onEndCameraPost");
+_Static_assert(offsetof(GakuRenderCoordinationCallbacksV1, onBeforePushCameraState) == 48, "render coord cb onBeforePushCameraState");
+_Static_assert(offsetof(GakuRenderCoordinationCallbacksV1, onAfterPushCameraState) == 56, "render coord cb onAfterPushCameraState");
+
+_Static_assert(sizeof(GakuRenderCoordinationServiceV1) == 72, "render coord service v1 layout");
+_Static_assert(offsetof(GakuRenderCoordinationServiceV1, context) == 8, "render coord service context");
+_Static_assert(offsetof(GakuRenderCoordinationServiceV1, getCapabilities) == 16, "render coord service getCapabilities");
+_Static_assert(offsetof(GakuRenderCoordinationServiceV1, registerCameraRole) == 24, "render coord service registerCameraRole");
+_Static_assert(offsetof(GakuRenderCoordinationServiceV1, unregisterCameraRole) == 32, "render coord service unregisterCameraRole");
+_Static_assert(offsetof(GakuRenderCoordinationServiceV1, getCameraRole) == 40, "render coord service getCameraRole");
+_Static_assert(offsetof(GakuRenderCoordinationServiceV1, registerObserver) == 48, "render coord service registerObserver");
+_Static_assert(offsetof(GakuRenderCoordinationServiceV1, unregisterObserver) == 56, "render coord service unregisterObserver");
+_Static_assert(offsetof(GakuRenderCoordinationServiceV1, getEffectiveBaseView) == 64, "render coord service getEffectiveBaseView");
 
 _Static_assert(GAKU_WEB_PANEL_VERSION == 1u, "web panel abi version");
 _Static_assert(sizeof(GakuWebPanelAssetsV1) == 32, "web panel assets v1 layout");

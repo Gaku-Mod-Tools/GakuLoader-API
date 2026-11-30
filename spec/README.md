@@ -23,5 +23,6 @@
 | `GakuCamera.h` | Developer Preview | `gakuloader.camera` | `1` | 低层相机读取与 Lease 门控写入 |
 | `GakuCameraAuthority.h` | Developer Preview | `gakuloader.camera-authority` | `1` | 相机 Lease、Handoff 与状态仲裁 |
 | `GakuSharedHooks.h` | Experimental | `gakuloader.shared-hooks` | `1` | DXGI SwapChain 协作链、诊断日志观察、输入抑制探测 |
+| `GakuRenderCoordination.h` | Experimental | `gakuloader.render-coordination` | `1` | 相机角色、SRP/Cinemachine 共享观察与 Effective Base View 查询 |
 | `GakuWebPanel.h` | Experimental | `<pluginId>.web-panel/v1` | `1` | WebView2 插件面板资源与消息桥接 |
 | `GakuPaths.hpp` | Optional C++ Helper | Header-only 路径包装 | `1` | 仅作用于调用方内部，不跨 ABI 边界 |

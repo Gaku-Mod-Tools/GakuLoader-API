@@ -13,10 +13,10 @@
 | **Metadata** | [GakuApiVersion.h](./include/GakuApiVersion.h) | Compile-time package version macros (`0.1.0`, `GAKU_LOADER_API_PREVIEW = 1`); runtime negotiation still uses each service's `abiVersion` & `structSize` |
 | **Stable (`v1`)** | [GakuPlugin.h](./include/GakuPlugin.h), [GakuPluginMetadata.h](./include/GakuPluginMetadata.h), [GakuPaths.h](./include/GakuPaths.h), [GakuLanguage.h](./include/GakuLanguage.h), [GakuLifecycle.h](./include/GakuLifecycle.h), [GakuFileDrop.h](./include/GakuFileDrop.h), [GakuProcessLifetimeHooks.h](./include/GakuProcessLifetimeHooks.h) | Core plugin ABI and stable host extensions |
 | **Developer Preview (`0.1.0`)** | [GakuCamera.h](./include/GakuCamera.h), [GakuCameraAuthority.h](./include/GakuCameraAuthority.h) | Low-level camera access (`gakuloader.camera`) and lease/handoff arbitration (`gakuloader.camera-authority`) |
-| **Experimental (`0.1.0`)** | [GakuSharedHooks.h](./include/GakuSharedHooks.h), [GakuWebPanel.h](./include/GakuWebPanel.h) | Cooperative DXGI SwapChain chaining / diagnostics and WebView2 plugin panel service |
+| **Experimental (`0.1.0`)** | [GakuSharedHooks.h](./include/GakuSharedHooks.h), [GakuRenderCoordination.h](./include/GakuRenderCoordination.h), [GakuWebPanel.h](./include/GakuWebPanel.h) | Cooperative DXGI SwapChain chaining / diagnostics, camera-role & SRP/Cinemachine render coordination, and WebView2 plugin panel service |
 | **Optional C++ Helper** | [GakuPaths.hpp](./include/GakuPaths.hpp) | Caller-side C++ header-only wrapper (never crosses the C ABI boundary) |
 
-Exact SHA256 checksums and service metadata for all 13 headers live in [manifest.json](./manifest.json).
+Exact SHA256 checksums and service metadata for all 14 headers live in [manifest.json](./manifest.json).
 
 ## Consumption Options
 
