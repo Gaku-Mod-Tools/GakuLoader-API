@@ -1,42 +1,42 @@
-# GakuLoader-API Agent Guidelines
+# GakuLoader-API 代理开发指南
 
-Canonical single-branch (`main`) MIT-licensed C11 / C++ plugin ABI and host service contract repository under `git-work/GakuLoader-API`.
+位于 `git-work/GakuLoader-API` 的权威单分支（`main`）、采用 MIT 许可证的 C11 / C++ 插件 ABI 与宿主服务契约仓库。
 
-## Repository & Branch Model
+## 仓库与分支模型
 
-- **Single branch**: `main` is the authoritative branch; SemVer tags (`vX.Y.Z`) are created on validated `main` commits.
-- Do not rewrite shared history on `main`, and never commit build outputs under `build/`, `dist/`, or `out/`.
+- **单分支模型**：`main` 为权威分支；基于经验证的 `main` 提交创建 SemVer Tag（`vX.Y.Z`）。
+- 严禁重写 `main` 上的共享历史，也不要提交 `build/`、`dist/` 或 `out/` 下的任何构建产物。
 
-## Single Source of Truth & Downstream Sync
+## 单一事实来源与下游同步
 
-- `include/` and [manifest.json](manifest.json) together form the canonical single source of truth for all public C11/C++ headers.
-- Every header in `include/` must use LF line endings and UTF-8 without BOM.
-- **After any edit to `include/`**, run `.\tools\verify-manifest.ps1 -UpdateManifest` (or `..\sync-gakuloader-api.ps1 -UpdateManifest`) to update byte sizes and SHA256 checksums in `manifest.json` (when adding a new header, add its entry to `manifest.json` first).
-- Propagate and audit downstream vendored copies (`GakuLoader`, `GakuMotion`, `GakuActors`, `GakuAudio`, `GakuAutoTools`, `ScreenshotManager`, `VideoExporter`) using:
+- `include/` 与 [manifest.json](manifest.json) 共同构成所有公共 C11/C++ 头文件的权威单一事实来源（Single Source of Truth）。
+- `include/` 中的每个头文件都必须使用 LF 换行符和无 BOM 的 UTF-8 编码。
+- **每次修改 `include/` 后**，必须运行 `.\tools\verify-manifest.ps1 -UpdateManifest`（或 `..\sync-gakuloader-api.ps1 -UpdateManifest`）以更新 `manifest.json` 中的字节大小与 SHA256 校验和（新增头文件时需先在 `manifest.json` 中添加对应条目）。
+- 使用以下命令检查并同步下游随附副本（`GakuLoader`、`GakuMotion`、`GakuActors`、`GakuAudio`、`GakuAutoTools`、`ScreenshotManager`、`VideoExporter`）：
   - `..\sync-gakuloader-api.ps1 -Check`
   - `..\sync-gakuloader-api.ps1 -Apply`
 
-## Strict ABI Preservation Rules
+## 严格 ABI 兼容性保持规则
 
-Follow [spec/STABILITY_AND_VERSIONING.md](spec/STABILITY_AND_VERSIONING.md):
+遵循 [spec/STABILITY_AND_VERSIONING.md](spec/STABILITY_AND_VERSIONING.md)：
 
-- **Never break binary compatibility**: Do not alter existing field offsets, struct sizes, enum values, or function signatures in frozen `v1` headers or published services without a major version bump (or, before `1.0.0`, an explicit Preview/Experimental minor bump paired with bumping the affected service's `abiVersion`).
-- **Additive evolution**: Extend capabilities via new optional services or distinct versioned structs (`V2` with a new version constant) while keeping existing `v1` queries functional.
-- **C11 layout discipline**: Cross-ABI structs must use fixed-width integer types (`uint32_t`, `int32_t`, `uint64_t`), start with `abiVersion` + `structSize`, and include explicit trailing `reserved` padding. Never pass `bool`, bitfields, STL containers, C++ exceptions, or `malloc`/`free` ownership across the ABI boundary.
-- **Runtime negotiation**: Never gate runtime compatibility on compile-time `GakuApiVersion.h` macros; always negotiate via `abiVersion` and `structSize`.
+- **严禁破坏二进制兼容性**：在未进行主版本号（major）升级（或在 `1.0.0` 之前未明确进行 Preview/Experimental 次版本号升级并同步递增受影响服务的 `abiVersion`）的情况下，不得修改已冻结的 `v1` 头文件或已发布服务中的既有字段偏移、结构体大小、枚举值或函数签名。
+- **增量演进**：通过新增可选服务或独立的带版本结构体（如带新版本常量的 `V2`）来扩展能力，同时确保既有的 `v1` 查询继续可用。
+- **C11 内存布局规范**：跨 ABI 结构体必须使用定长整型（`uint32_t`、`int32_t`、`uint64_t`），以 `abiVersion` + `structSize` 开头，并包含显式的尾部 `reserved` 填充字段。严禁跨 ABI 边界传递 `bool`、位域（bitfields）、STL 容器、C++ 异常或 `malloc`/`free` 所有权。
+- **运行时协商**：切勿依据编译期 `GakuApiVersion.h` 宏来判定运行时兼容性；必须始终通过 `abiVersion` 与 `structSize` 进行运行时协商。
 
-## Verification Entrypoints
+## 验证入口
 
-- **Manifest integrity**: `.\tools\verify-manifest.ps1` — verifies `include/` LF/no-BOM encoding, file inventory, sizes, and SHA256 checksums against `manifest.json`.
-- **Full ABI & CMake test suite**: `.\tests\run_tests.ps1` — runs `verify-manifest.ps1`, MSVC C11 layout `_Static_assert` checks (`tests/c_abi_layout_test.c`, `/TC /std:c11 /W4 /WX`), C++20 compatibility checks (`tests/cpp_compat_test.cpp`, `/std:c++20 /W4 /WX`), C11 example compilation (`examples/`), and CMake `GakuLoader::API` + CTest build/install checks.
-- **Release packaging check**: `.\tools\package-release.ps1` — packages self-contained release archive into `dist/`.
+- **清单完整性校验**：`.\tools\verify-manifest.ps1` — 校验 `include/` 的 LF / 无 BOM 编码、文件清单、文件大小以及与 `manifest.json` 一致的 SHA256 校验和。
+- **完整 ABI 与 CMake 测试套件**：`.\tests\run_tests.ps1` — 依次运行 `verify-manifest.ps1`、MSVC C11 布局 `_Static_assert` 检查（`tests/c_abi_layout_test.c`，`/TC /std:c11 /W4 /WX`）、C++20 兼容性检查（`tests/cpp_compat_test.cpp`，`/std:c++20 /W4 /WX`）、C11 示例编译（`examples/`）以及 CMake `GakuLoader::API` + CTest 构建/安装检查。
+- **发布打包检查**：`.\tools\package-release.ps1` — 将自包含的发布归档打包至 `dist/`。
 
-## Spec & Documentation Persistence
+## 规范与文档持久化
 
-- Keep long-term contract specifications, stability rules, and API documentation in `spec/` (indexed by [spec/README.md](spec/README.md)), `docs/` (if used), [README.md](README.md), [README.en.md](README.en.md), and [CHANGELOG.md](CHANGELOG.md).
-- Do not add `docs/history/` or point-in-time session handoff, audit, or scratch reports to tracked Git (store local-only notes under gitignored `DevAgents/handoffs/`).
+- 将长期有效的契约规范、稳定性规则与 API 文档保留在 `spec/`（由 [spec/README.md](spec/README.md) 索引）、`docs/`（如使用）、[README.md](README.md)、[README.en.md](README.en.md) 与 [CHANGELOG.md](CHANGELOG.md) 中。
+- 不要将 `docs/history/` 或阶段性会话交接、审计或临时草稿报告提交至 Git 跟踪范围（仅限本地的笔记请存放在受 `.gitignore` 忽略的 `DevAgents/handoffs/` 中）。
 
-## Safety & Scope
+## 安全与作用域
 
-- Do not push to remotes, create tags, or publish releases unless explicitly authorized by the current task.
-- Report exact commands executed and actual observed verification outputs.
+- 除非当前任务明确授权，否则严禁推送至远程仓库、创建 Tag 或发布 Release。
+- 必须如实汇报实际执行的命令及实际观测到的验证输出。
