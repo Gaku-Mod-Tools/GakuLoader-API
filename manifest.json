@@ -15,8 +15,8 @@
 
                                      ],
                         "abiVersion":  null,
-                        "size":  1608,
-                        "sha256":  "E2DD59470E5BFF1FDD6297F38E45479EA3DCA971036DF2DCFB044DEDD2DD5E8A"
+                        "size":  1634,
+                        "sha256":  "AF1F0A7FCDF340F773F1659C7A65B15255280486E37203BA76C19159C3AB681C"
                     },
                     {
                         "file":  "GakuPlugin.h",

@@ -5,11 +5,11 @@ All notable changes to `GakuLoader-API` will be documented in this file.
 ## [0.1.0] - Developer Preview
 
 ### Added
-- Extracted canonical MIT-licensed public headers into flat `include/` layout (`13` headers):
+- Extracted canonical MIT-licensed public headers into flat `include/` layout (`14` headers):
   - **Metadata**: `GakuApiVersion.h` (`0.1.0`, `GAKU_LOADER_API_PREVIEW = 1`).
   - **Stable (`v1`)**: `GakuPlugin.h`, `GakuPluginMetadata.h`, `GakuPaths.h`, `GakuLanguage.h`, `GakuLifecycle.h`, `GakuFileDrop.h`, `GakuProcessLifetimeHooks.h`.
   - **Developer Preview (`0.1.0`)**: `GakuCamera.h` (`gakuloader.camera` v1), `GakuCameraAuthority.h` (`gakuloader.camera-authority` v1).
-  - **Experimental (`0.1.0`)**: `GakuSharedHooks.h` (`gakuloader.shared-hooks` v1), `GakuWebPanel.h` (`<pluginId>.web-panel/v1`), with MIT SPDX and Experimental tier headers preserved without altering binary layout.
+  - **Experimental (`0.1.0`)**: `GakuSharedHooks.h` (`gakuloader.shared-hooks` v1), `GakuRenderCoordination.h` (`gakuloader.render-coordination` v1), `GakuWebPanel.h` (`<pluginId>.web-panel/v1`), with MIT SPDX and Experimental tier headers preserved without altering binary layout.
   - **Optional C++ Helper**: `GakuPaths.hpp`.
 - Added `manifest.json` tracking stability tier, services, ABI versions, byte sizes, and SHA256 checksums.
 - Added architecture and contract specs under `spec/` (`README.md`, `STABILITY_AND_VERSIONING.md`, `PLUGIN_ABI.md`, `CAMERA_AUTHORITY.md`).

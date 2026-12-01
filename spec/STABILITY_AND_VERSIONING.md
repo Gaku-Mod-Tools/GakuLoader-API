@@ -14,7 +14,7 @@
    - 核心双服务架构与 Lease/Handoff 模型已在三仓实机验证，但仍处于生态扩展观察期。
    - **0.x 规则**：在 `1.0.0` 发布之前，若必须对 Preview 契约引入破坏性 ABI 变更，将同步提升受影响服务的 `abiVersion`（例如 `v1 -> v2`）并升级 API 次版本号（例如 `0.2.0`）。
 3. **Experimental (`0.1.0`)**
-   - 包括 `GakuSharedHooks.h`（`GAKU_SHARED_HOOKS_VERSION = 1u`）与 `GakuWebPanel.h`（`GAKU_WEB_PANEL_VERSION = 1u`）。
+   - 包括 `GakuSharedHooks.h`（`GAKU_SHARED_HOOKS_VERSION = 1u`）、`GakuRenderCoordination.h`（`GAKU_RENDER_COORDINATION_VERSION = 1u`）与 `GakuWebPanel.h`（`GAKU_WEB_PANEL_VERSION = 1u`）。
    - 服务当前已在宿主内启用并冻结当前字节布局，但边界仍在随着 Render/Capture 与面板能力演进，可能在 `1.0.0` 前进行修订。
 4. **Optional C++ Helper**
    - 包括 `GakuPaths.hpp`。纯调用方头文件封装，不允许 C++ STL 类型跨越 DLL ABI 边界。
