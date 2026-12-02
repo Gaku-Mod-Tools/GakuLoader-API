@@ -51,7 +51,7 @@
                                      ],
                         "abiVersion":  1,
                         "size":  5697,
-                        "sha256":  "1A23B843C8512D435F503927BC15950AE06C70C41D64FA4019072C3A8A70B292"
+                        "sha256":  "60FE664CD8DCFF7486D4C2BAB832416F3B89D06F40F00C673765A0AC9D84B80F"
                     },
                     {
                         "file":  "GakuPluginManagement.h",
