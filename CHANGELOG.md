@@ -2,6 +2,13 @@
 
 All notable changes to `GakuLoader-API` will be documented in this file.
 
+## [0.2.0] - Developer Preview
+
+### Added
+- Added `GakuPluginManagement.h` (`gakuloader.plugin-management` v1 preview service and `GakuPlugin_QueryRole` system-plugin export) for plugin file enumeration, enable/disable management, and out-of-process updater control.
+- Appended optional `hasRevision` / `revision` fields to `GakuPluginMetadataV1` and `GakuPluginSummaryV1` in `GakuPluginMetadata.h` with `GAKU_METADATA_V1_BASE_SIZE` and `GAKU_PLUGINS_SUMMARY_V1_BASE_SIZE` backward-compatible size negotiation.
+- Updated `GakuApiVersion.h`, `CMakeLists.txt`, and `manifest.json` to `0.2.0`, and bumped `GAKU_LOADER_VERSION` to `"1.2.0"`.
+
 ## [0.1.0] - Developer Preview
 
 ### Added

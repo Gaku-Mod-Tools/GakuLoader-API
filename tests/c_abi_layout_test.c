@@ -16,10 +16,10 @@
 #include <string.h>
 
 _Static_assert(GAKU_LOADER_API_VERSION_MAJOR == 0u, "api major version");
-_Static_assert(GAKU_LOADER_API_VERSION_MINOR == 1u, "api minor version");
+_Static_assert(GAKU_LOADER_API_VERSION_MINOR == 2u, "api minor version");
 _Static_assert(GAKU_LOADER_API_VERSION_PATCH == 0u, "api patch version");
 _Static_assert(GAKU_LOADER_API_PREVIEW == 1, "api preview flag");
-_Static_assert(GAKU_LOADER_API_VERSION == GAKU_LOADER_API_MAKE_VERSION(0u, 1u, 0u), "packed api version");
+_Static_assert(GAKU_LOADER_API_VERSION == GAKU_LOADER_API_MAKE_VERSION(0u, 2u, 0u), "packed api version");
 
 _Static_assert(offsetof(GakuHostApi, abiVersion) == 0, "version must be first");
 _Static_assert(offsetof(GakuHostApi, structSize) == sizeof(uint32_t), "size must be second");
@@ -270,7 +270,7 @@ _Static_assert(offsetof(GakuWebPanelServiceV1, handleMessage) == 56, "web panel 
 _Static_assert(offsetof(GakuWebPanelServiceV1, onShutdown) == 64, "web panel onShutdown");
 
 int main(void) {
-    if (strcmp(GAKU_LOADER_API_VERSION_STRING, "0.1.0") != 0) {
+    if (strcmp(GAKU_LOADER_API_VERSION_STRING, "0.2.0") != 0) {
         return 1;
     }
     return GAKU_ABI_VERSION == 1u ? 0 : 1;

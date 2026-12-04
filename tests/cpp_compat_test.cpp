@@ -16,10 +16,10 @@
 #include <string_view>
 
 static_assert(GAKU_LOADER_API_VERSION_MAJOR == 0u);
-static_assert(GAKU_LOADER_API_VERSION_MINOR == 1u);
+static_assert(GAKU_LOADER_API_VERSION_MINOR == 2u);
 static_assert(GAKU_LOADER_API_VERSION_PATCH == 0u);
 static_assert(GAKU_LOADER_API_PREVIEW == 1);
-static_assert(std::string_view(GAKU_LOADER_API_VERSION_STRING) == "0.1.0");
+static_assert(std::string_view(GAKU_LOADER_API_VERSION_STRING) == "0.2.0");
 static_assert(GAKU_ABI_VERSION == 1u);
 static_assert(GAKU_CAMERA_VERSION == 1u);
 static_assert(GAKU_CAMERA_AUTHORITY_VERSION == 1u);

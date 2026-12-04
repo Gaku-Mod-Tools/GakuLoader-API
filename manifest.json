@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "name":  "GakuLoader-API",
-    "version":  "0.1.0",
+    "version":  "0.2.0",
     "channel":  "developer-preview",
     "developerPreview":  true,
     "license":  "MIT",
@@ -15,8 +15,8 @@
 
                                      ],
                         "abiVersion":  null,
-                        "size":  1634,
-                        "sha256":  "AF1F0A7FCDF340F773F1659C7A65B15255280486E37203BA76C19159C3AB681C"
+                        "size":  1732,
+                        "sha256":  "B3E1FE5494F7578DAFC020608E4E0E27C5271C628DFD1CD6A9D12A5427E7105D"
                     },
                     {
                         "file":  "GakuPlugin.h",
