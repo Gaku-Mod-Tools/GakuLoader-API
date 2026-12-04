@@ -50,8 +50,8 @@
                                          "gakuloader.plugins"
                                      ],
                         "abiVersion":  1,
-                        "size":  5697,
-                        "sha256":  "60FE664CD8DCFF7486D4C2BAB832416F3B89D06F40F00C673765A0AC9D84B80F"
+                        "size":  6471,
+                        "sha256":  "E679BE0E2F4FBF59D3FC2E16CB62D399CA0C796BA7E0246B416C7E6B594825BC"
                     },
                     {
                         "file":  "GakuPluginManagement.h",
@@ -62,8 +62,8 @@
                                          "gakuloader.plugin-management"
                                      ],
                         "abiVersion":  1,
-                        "size":  3900,
-                        "sha256":  "E980BF1CE86D7E91324F5B120EB585504982BDBDDCF6B5DD32F17525433AE795"
+                        "size":  4217,
+                        "sha256":  "FEFE3B9A1CC22D62DBE6C09C4321CCD07D8AEF0132C4A9853B49D0D7BFAE9BF0"
                     },
                     {
                         "file":  "GakuPaths.h",
