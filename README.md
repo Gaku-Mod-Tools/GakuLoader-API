@@ -2,7 +2,7 @@
 
 > **开发者预览版提示（Developer Preview）**：当前版本为 **`0.1.0`**。核心插件 ABI（`v1`）保持稳定；`gakuloader.camera` 与 `gakuloader.camera-authority` 已完成跨仓原型验证，但在 `1.0.0` 前若确需调整 Preview / Experimental 契约，将同步升级受影响服务的 `abiVersion` 并发布 `0.2.0`。
 
-[English](./README.en.md) | [接口规范索引](./spec/README.md) | [更新日志](./CHANGELOG.md)
+**简体中文** | [English](./README.en.md) | [日本語](./README.ja.md) · [接口规范索引](./spec/README.md) | [更新日志](./CHANGELOG.md)
 
 `GakuLoader-API` 是从 `GakuLoader` 公共插件生态中独立提取的 **MIT 许可 C11 / C++ 头文件契约仓库**，为原生插件与兼容 Loader 实现提供单一真源（Single Source of Truth）。
 

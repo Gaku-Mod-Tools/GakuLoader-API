@@ -2,7 +2,7 @@
 
 > **Developer Preview Notice**: This is release **`0.1.0`**. Core Plugin ABI (`v1`) contracts are stable; `gakuloader.camera` and `gakuloader.camera-authority` are validated across `GakuLoader`, `GakuMotion`, and `GakuActors` and published as Developer Preview. Before `1.0.0`, any breaking ABI change to Preview or Experimental headers will bump both the affected service's `abiVersion` and the package minor version (`0.2.0`).
 
-[中文文档](./README.md) | [Specification Index](./spec/README.md) | [Changelog](./CHANGELOG.md)
+[简体中文](./README.md) | **English** | [日本語](./README.ja.md) · [Specification Index](./spec/README.md) | [Changelog](./CHANGELOG.md)
 
 `GakuLoader-API` is the standalone, **MIT-licensed C11 / C++ header contract repository** extracted from the `GakuLoader` plugin ecosystem to serve as the single source of truth for plugins and compatible loaders.
 
