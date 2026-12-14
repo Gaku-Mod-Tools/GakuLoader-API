@@ -182,9 +182,9 @@
                         "services":  [
                                          "gakuloader.shadow-pass"
                                      ],
-                        "abiVersion":  1,
-                        "size":  2289,
-                        "sha256":  "C588025CE31A9202AEF570E1659A84EF15DC30763C40D384C5AF7C50010704AC"
+                        "abiVersion":  2,
+                        "size":  2535,
+                        "sha256":  "897E2C05417651F5F54AC556D4046E3527DEA2E15014A6E1DF890ADE17CF0057"
                     },
                     {
                         "file":  "GakuWebPanel.h",
