@@ -11,6 +11,8 @@
 #include "GakuCameraAuthority.h"
 #include "GakuSharedHooks.h"
 #include "GakuRenderCoordination.h"
+#include "GakuShadowPass.h"
+#include "GakuSwingPhysics.h"
 #include "GakuWebPanel.h"
 #include <stddef.h>
 #include <string.h>
@@ -268,6 +270,73 @@ _Static_assert(offsetof(GakuWebPanelServiceV1, context) == 8, "web panel context
 _Static_assert(offsetof(GakuWebPanelServiceV1, getAssets) == 16, "web panel getAssets");
 _Static_assert(offsetof(GakuWebPanelServiceV1, handleMessage) == 56, "web panel handleMessage");
 _Static_assert(offsetof(GakuWebPanelServiceV1, onShutdown) == 64, "web panel onShutdown");
+
+_Static_assert(GAKU_SWING_PHYSICS_VERSION == 1u, "swing physics abi version");
+_Static_assert(GAKU_SWING_MIN_TARGET_CAPACITY == 8u, "swing physics min target capacity");
+_Static_assert(GAKU_SWING_TARGET_UNKNOWN == 0u && GAKU_SWING_TARGET_BURST == 1u &&
+    GAKU_SWING_TARGET_MANAGED == 2u, "stable swing target kinds");
+_Static_assert(GAKU_SWING_TARGET_MASK_ALL == 0u &&
+    GAKU_SWING_TARGET_MASK_UNKNOWN == (1u << 0) &&
+    GAKU_SWING_TARGET_MASK_BURST == (1u << 1) &&
+    GAKU_SWING_TARGET_MASK_MANAGED == (1u << 2), "stable swing target kind masks");
+
+_Static_assert(sizeof(GakuSwingTargetDescV1) == 24, "swing target desc v1 layout");
+_Static_assert(sizeof(GakuSwingTargetDescV1) % 8 == 0, "swing target desc v1 8B aligned");
+_Static_assert(offsetof(GakuSwingTargetDescV1, abiVersion) == 0, "swing target desc abiVersion");
+_Static_assert(offsetof(GakuSwingTargetDescV1, structSize) == 4, "swing target desc structSize");
+_Static_assert(offsetof(GakuSwingTargetDescV1, target) == 8, "swing target desc target");
+_Static_assert(offsetof(GakuSwingTargetDescV1, targetKind) == 16, "swing target desc targetKind");
+_Static_assert(offsetof(GakuSwingTargetDescV1, flags) == 20, "swing target desc flags");
+
+_Static_assert(sizeof(GakuSwingPoseInjectorV1) == 56, "swing pose injector v1 layout");
+_Static_assert(sizeof(GakuSwingPoseInjectorV1) % 8 == 0, "swing pose injector v1 8B aligned");
+_Static_assert(offsetof(GakuSwingPoseInjectorV1, abiVersion) == 0, "swing injector abiVersion");
+_Static_assert(offsetof(GakuSwingPoseInjectorV1, structSize) == 4, "swing injector structSize");
+_Static_assert(offsetof(GakuSwingPoseInjectorV1, injectorId) == 8, "swing injector injectorId");
+_Static_assert(offsetof(GakuSwingPoseInjectorV1, userData) == 16, "swing injector userData");
+_Static_assert(offsetof(GakuSwingPoseInjectorV1, target) == 24, "swing injector target");
+_Static_assert(offsetof(GakuSwingPoseInjectorV1, targetKindMask) == 32, "swing injector targetKindMask");
+_Static_assert(offsetof(GakuSwingPoseInjectorV1, flags) == 36, "swing injector flags");
+_Static_assert(offsetof(GakuSwingPoseInjectorV1, onBeforeProcessAnimation) == 40, "swing injector before");
+_Static_assert(offsetof(GakuSwingPoseInjectorV1, onAfterProcessAnimation) == 48, "swing injector after");
+
+_Static_assert(sizeof(GakuSwingSolverV1) == 48, "swing solver v1 layout");
+_Static_assert(sizeof(GakuSwingSolverV1) % 8 == 0, "swing solver v1 8B aligned");
+_Static_assert(offsetof(GakuSwingSolverV1, abiVersion) == 0, "swing solver abiVersion");
+_Static_assert(offsetof(GakuSwingSolverV1, structSize) == 4, "swing solver structSize");
+_Static_assert(offsetof(GakuSwingSolverV1, solverId) == 8, "swing solver solverId");
+_Static_assert(offsetof(GakuSwingSolverV1, userData) == 16, "swing solver userData");
+_Static_assert(offsetof(GakuSwingSolverV1, target) == 24, "swing solver target");
+_Static_assert(offsetof(GakuSwingSolverV1, targetKindMask) == 32, "swing solver targetKindMask");
+_Static_assert(offsetof(GakuSwingSolverV1, flags) == 36, "swing solver flags");
+_Static_assert(offsetof(GakuSwingSolverV1, onProcessAnimation) == 40, "swing solver onProcessAnimation");
+
+_Static_assert(sizeof(GakuSwingPhysicsSnapshotV1) == 48, "swing physics snapshot v1 layout");
+_Static_assert(sizeof(GakuSwingPhysicsSnapshotV1) % 8 == 0, "swing physics snapshot v1 8B aligned");
+_Static_assert(offsetof(GakuSwingPhysicsSnapshotV1, abiVersion) == 0, "swing snapshot abiVersion");
+_Static_assert(offsetof(GakuSwingPhysicsSnapshotV1, structSize) == 4, "swing snapshot structSize");
+_Static_assert(offsetof(GakuSwingPhysicsSnapshotV1, capabilityMask) == 8, "swing snapshot capabilityMask");
+_Static_assert(offsetof(GakuSwingPhysicsSnapshotV1, acquiredTargetCount) == 12, "swing snapshot acquiredTargetCount");
+_Static_assert(offsetof(GakuSwingPhysicsSnapshotV1, burstTargetCount) == 16, "swing snapshot burstTargetCount");
+_Static_assert(offsetof(GakuSwingPhysicsSnapshotV1, managedTargetCount) == 20, "swing snapshot managedTargetCount");
+_Static_assert(offsetof(GakuSwingPhysicsSnapshotV1, poseInjectorCount) == 24, "swing snapshot poseInjectorCount");
+_Static_assert(offsetof(GakuSwingPhysicsSnapshotV1, solverCount) == 28, "swing snapshot solverCount");
+_Static_assert(offsetof(GakuSwingPhysicsSnapshotV1, dispatchCount) == 32, "swing snapshot dispatchCount");
+_Static_assert(offsetof(GakuSwingPhysicsSnapshotV1, solverBypassCount) == 40, "swing snapshot solverBypassCount");
+
+_Static_assert(sizeof(GakuSwingPhysicsServiceV1) == 80, "swing physics service v1 layout");
+_Static_assert(sizeof(GakuSwingPhysicsServiceV1) % 8 == 0, "swing physics service v1 8B aligned");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, abiVersion) == 0, "swing service abiVersion");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, structSize) == 4, "swing service structSize");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, context) == 8, "swing service context");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, getCapabilities) == 16, "swing service getCapabilities");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, acquireTarget) == 24, "swing service acquireTarget");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, releaseTarget) == 32, "swing service releaseTarget");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, registerPoseInjector) == 40, "swing service registerPoseInjector");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, unregisterPoseInjector) == 48, "swing service unregisterPoseInjector");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, registerSolver) == 56, "swing service registerSolver");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, unregisterSolver) == 64, "swing service unregisterSolver");
+_Static_assert(offsetof(GakuSwingPhysicsServiceV1, getSnapshot) == 72, "swing service getSnapshot");
 
 int main(void) {
     if (strcmp(GAKU_LOADER_API_VERSION_STRING, "0.2.0") != 0) {

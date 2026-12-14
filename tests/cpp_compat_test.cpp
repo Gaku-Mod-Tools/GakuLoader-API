@@ -11,6 +11,8 @@
 #include "GakuCameraAuthority.h"
 #include "GakuSharedHooks.h"
 #include "GakuRenderCoordination.h"
+#include "GakuShadowPass.h"
+#include "GakuSwingPhysics.h"
 #include "GakuWebPanel.h"
 
 #include <string_view>
@@ -29,6 +31,13 @@ static_assert(sizeof(GakuCameraAuthoritySnapshotV1) == 184);
 static_assert(GAKU_RENDER_COORDINATION_VERSION == 1u);
 static_assert(sizeof(GakuRenderCoordinationCallbacksV1) == 64);
 static_assert(sizeof(GakuRenderCoordinationServiceV1) == 72);
+static_assert(GAKU_SWING_PHYSICS_VERSION == 1u);
+static_assert(std::string_view(GAKU_SERVICE_SWING_PHYSICS) == "gakuloader.swing-physics");
+static_assert(sizeof(GakuSwingTargetDescV1) == 24);
+static_assert(sizeof(GakuSwingPoseInjectorV1) == 56);
+static_assert(sizeof(GakuSwingSolverV1) == 48);
+static_assert(sizeof(GakuSwingPhysicsSnapshotV1) == 48);
+static_assert(sizeof(GakuSwingPhysicsServiceV1) == 80);
 
 int main() {
     GakuPathsV1 paths{};

@@ -2,6 +2,11 @@
 
 All notable changes to `GakuLoader-API` will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Added `GakuSwingPhysics.h` (`gakuloader.swing-physics` v1 experimental service) for cooperative two-layer coordination of `ActorAnimation.ActorAnimationSwingJobSkeleton::ProcessAnimation` across Burst and Managed entry points (Layer 1 LIFO Pose Injectors + Layer 2 Wrapper/Replacer Physics Solvers) and documented it in `spec/SWING_PHYSICS.md`.
+
 ## [0.2.0] - Developer Preview
 
 ### Added

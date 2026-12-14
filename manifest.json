@@ -187,6 +187,18 @@
                         "sha256":  "897E2C05417651F5F54AC556D4046E3527DEA2E15014A6E1DF890ADE17CF0057"
                     },
                     {
+                        "file":  "GakuSwingPhysics.h",
+                        "path":  "include/GakuSwingPhysics.h",
+                        "tier":  "experimental",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.swing-physics"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  9423,
+                        "sha256":  "DA9F0756BA4D34B57C340BE545DCB9E14B62F7B3CB0E69FC1FBE3C97BF1CD33B"
+                    },
+                    {
                         "file":  "GakuWebPanel.h",
                         "path":  "include/GakuWebPanel.h",
                         "tier":  "experimental",
