@@ -13,15 +13,16 @@
 #include "GakuRenderCoordination.h"
 #include "GakuShadowPass.h"
 #include "GakuSwingPhysics.h"
+#include "GakuSwingPolicy.h"
 #include "GakuWebPanel.h"
 #include <stddef.h>
 #include <string.h>
 
 _Static_assert(GAKU_LOADER_API_VERSION_MAJOR == 0u, "api major version");
-_Static_assert(GAKU_LOADER_API_VERSION_MINOR == 2u, "api minor version");
+_Static_assert(GAKU_LOADER_API_VERSION_MINOR == 3u, "api minor version");
 _Static_assert(GAKU_LOADER_API_VERSION_PATCH == 0u, "api patch version");
 _Static_assert(GAKU_LOADER_API_PREVIEW == 1, "api preview flag");
-_Static_assert(GAKU_LOADER_API_VERSION == GAKU_LOADER_API_MAKE_VERSION(0u, 2u, 0u), "packed api version");
+_Static_assert(GAKU_LOADER_API_VERSION == GAKU_LOADER_API_MAKE_VERSION(0u, 3u, 0u), "packed api version");
 
 _Static_assert(offsetof(GakuHostApi, abiVersion) == 0, "version must be first");
 _Static_assert(offsetof(GakuHostApi, structSize) == sizeof(uint32_t), "size must be second");
@@ -338,8 +339,38 @@ _Static_assert(offsetof(GakuSwingPhysicsServiceV1, registerSolver) == 56, "swing
 _Static_assert(offsetof(GakuSwingPhysicsServiceV1, unregisterSolver) == 64, "swing service unregisterSolver");
 _Static_assert(offsetof(GakuSwingPhysicsServiceV1, getSnapshot) == 72, "swing service getSnapshot");
 
+_Static_assert(GAKU_SWING_POLICY_VERSION == 1u, "swing policy abi version");
+_Static_assert(GAKU_SWING_POLICY_MAX_SLOTS == 16u, "swing policy max slots");
+_Static_assert(GAKU_SWING_POLICY_MAX_BINDING_BYTES == 4096u, "swing policy max binding bytes");
+_Static_assert(sizeof(GakuSwingSlotTargetV1) == 32, "swing slot target v1 layout");
+_Static_assert(sizeof(GakuSwingSlotTargetV1) % 8 == 0, "swing slot target v1 8B aligned");
+_Static_assert(offsetof(GakuSwingSlotTargetV1, listKey) == 8, "swing slot listKey");
+_Static_assert(offsetof(GakuSwingSlotTargetV1, bindingData) == 16, "swing slot bindingData");
+_Static_assert(offsetof(GakuSwingSlotTargetV1, bindingSize) == 24, "swing slot bindingSize");
+_Static_assert(offsetof(GakuSwingSlotTargetV1, bindingKind) == 28, "swing slot bindingKind");
+_Static_assert(sizeof(GakuSwingPolicyRequestV1) == 48, "swing policy request v1 layout");
+_Static_assert(sizeof(GakuSwingPolicyRequestV1) % 8 == 0, "swing policy request v1 8B aligned");
+_Static_assert(offsetof(GakuSwingPolicyRequestV1, seekGeneration) == 24, "swing policy request seekGeneration");
+_Static_assert(offsetof(GakuSwingPolicyRequestV1, slots) == 32, "swing policy request slots");
+_Static_assert(offsetof(GakuSwingPolicyRequestV1, slotCount) == 40, "swing policy request slotCount");
+_Static_assert(sizeof(GakuSwingEffectivePolicyV1) == 56, "swing effective policy v1 layout");
+_Static_assert(sizeof(GakuSwingEffectivePolicyV1) % 8 == 0, "swing effective policy v1 8B aligned");
+_Static_assert(offsetof(GakuSwingEffectivePolicyV1, policyRevision) == 8, "swing effective policyRevision");
+_Static_assert(offsetof(GakuSwingEffectivePolicyV1, seekGeneration) == 32, "swing effective seekGeneration");
+_Static_assert(offsetof(GakuSwingEffectivePolicyV1, slots) == 40, "swing effective slots");
+_Static_assert(offsetof(GakuSwingEffectivePolicyV1, slotCount) == 48, "swing effective slotCount");
+_Static_assert(offsetof(GakuSwingEffectivePolicyV1, hasActiveLease) == 52, "swing effective hasActiveLease");
+_Static_assert(sizeof(GakuSwingRuntimeStatsV1) == 88, "swing runtime stats v1 layout");
+_Static_assert(sizeof(GakuSwingRuntimeStatsV1) % 8 == 0, "swing runtime stats v1 8B aligned");
+_Static_assert(offsetof(GakuSwingRuntimeStatsV1, matches) == 32, "swing runtime stats matches");
+_Static_assert(offsetof(GakuSwingRuntimeStatsV1, duplicates) == 80, "swing runtime stats duplicates");
+_Static_assert(sizeof(GakuSwingPolicyProviderCallbacksV1) == 48, "swing policy provider callbacks v1 layout");
+_Static_assert(sizeof(GakuSwingPolicySnapshotV1) == 184, "swing policy snapshot v1 layout");
+_Static_assert(sizeof(GakuSwingPolicyServiceV1) == 96, "swing policy service v1 layout");
+_Static_assert(offsetof(GakuSwingPolicyServiceV1, getRuntimeStats) == 88, "swing policy service getRuntimeStats");
+
 int main(void) {
-    if (strcmp(GAKU_LOADER_API_VERSION_STRING, "0.2.0") != 0) {
+    if (strcmp(GAKU_LOADER_API_VERSION_STRING, "0.3.0") != 0) {
         return 1;
     }
     return GAKU_ABI_VERSION == 1u ? 0 : 1;

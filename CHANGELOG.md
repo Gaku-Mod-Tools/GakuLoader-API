@@ -4,8 +4,15 @@ All notable changes to `GakuLoader-API` will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - Developer Preview
+
 ### Added
 - Added `GakuSwingPhysics.h` (`gakuloader.swing-physics` v1 experimental service) for cooperative two-layer coordination of `ActorAnimation.ActorAnimationSwingJobSkeleton::ProcessAnimation` across Burst and Managed entry points (Layer 1 LIFO Pose Injectors + Layer 2 Wrapper/Replacer Physics Solvers) and documented it in `spec/SWING_PHYSICS.md`.
+- Added `GakuSwingPolicy.h` (`gakuloader.swing-policy` v1 experimental service) for control-plane swing physics policy arbitration (`GLOBAL | EXCLUSIVE` and disjoint `SCOPE_SLOTS` leases with `DynamicBones` `NativeList` key + opaque actor binding bytes, `onPolicyUpdated` main-thread push / thread-safe `queryEffectivePolicy` pull, and `readStats` / `publishStats` telemetry) and documented it in `spec/SWING_POLICY.md`.
+- Added `GakuShadowPass.h` (`gakuloader.shadow-pass` v2 experimental service) for cooperative observer/bypass coordination on `VL.Rendering.DrawActorShadowPass::AddRenderPasses` with unconditional LIFO `onAfterAddRenderPasses` cleanup (`bypassed` flag).
+
+### Changed
+- Updated `GakuApiVersion.h`, `CMakeLists.txt`, `manifest.json` (`18` headers), and ABI layout/compatibility tests to `0.3.0`.
 
 ## [0.2.0] - Developer Preview
 
