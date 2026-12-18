@@ -8,6 +8,7 @@
 - [PLUGIN_ABI.md](./PLUGIN_ABI.md)：核心插件导出 `GakuPlugin_Query`、三阶段生命周期、服务注册表、所有者绑定与多 Loader 最小兼容契约。
 - [CAMERA_AUTHORITY.md](./CAMERA_AUTHORITY.md)：双层相机服务架构（`gakuloader.camera` + `gakuloader.camera-authority`）、四态状态模型、四条释放路径、Lease/Epoch 状态机与错误码约定。
 - [SWING_PHYSICS.md](./SWING_PHYSICS.md)：双层摆动物理 Hook 协调服务（`gakuloader.swing-physics`），统一 `ProcessAnimation` 的 Pose Injector 与 Physics Solver 调度。
+- [SWING_POLICY.md](./SWING_POLICY.md)：摆动物理策略控制与运行统计服务（`gakuloader.swing-policy`），提供租约仲裁、Seek 预热与不透明槽位绑定契约。
 
 ## 头文件与契约清单（0.1.0）
 
@@ -27,5 +28,6 @@
 | `GakuRenderCoordination.h` | Experimental | `gakuloader.render-coordination` | `1` | 相机角色、SRP/Cinemachine 共享观察与 Effective Base View 查询 |
 | `GakuShadowPass.h` | Experimental | `gakuloader.shadow-pass` | `2` | `DrawActorShadowPass::AddRenderPasses` 共享观察与绕过 |
 | `GakuSwingPhysics.h` | Experimental | `gakuloader.swing-physics` | `1` | 摆动物理 `ProcessAnimation` 双层 Pose Injector / Solver 调度 |
+| `GakuSwingPolicy.h` | Experimental | `gakuloader.swing-policy` | `1` | 摆动物理策略租约仲裁、Seek 预热与统计观测 |
 | `GakuWebPanel.h` | Experimental | `<pluginId>.web-panel/v1` | `1` | WebView2 插件面板资源与消息桥接 |
 | `GakuPaths.hpp` | Optional C++ Helper | Header-only 路径包装 | `1` | 仅作用于调用方内部，不跨 ABI 边界 |

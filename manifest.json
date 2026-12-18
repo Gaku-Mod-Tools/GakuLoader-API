@@ -15,8 +15,8 @@
 
                                      ],
                         "abiVersion":  null,
-                        "size":  1732,
-                        "sha256":  "B3E1FE5494F7578DAFC020608E4E0E27C5271C628DFD1CD6A9D12A5427E7105D"
+                        "size":  1776,
+                        "sha256":  "55D77CB7EE3ACC83423DD97DA30A351A0116A93D2508ADA5450C30CAF205F4A6"
                     },
                     {
                         "file":  "GakuPlugin.h",
@@ -197,6 +197,18 @@
                         "abiVersion":  1,
                         "size":  9423,
                         "sha256":  "DA9F0756BA4D34B57C340BE545DCB9E14B62F7B3CB0E69FC1FBE3C97BF1CD33B"
+                    },
+                    {
+                        "file":  "GakuSwingPolicy.h",
+                        "path":  "include/GakuSwingPolicy.h",
+                        "tier":  "experimental",
+                        "language":  "c11",
+                        "services":  [
+                                         "gakuloader.swing-policy"
+                                     ],
+                        "abiVersion":  1,
+                        "size":  12947,
+                        "sha256":  "B37FD1E43C73279243D4731B16709A228E57FB033946D6E8024F714A89C54731"
                     },
                     {
                         "file":  "GakuWebPanel.h",
